@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Encuestado</title>
+</head>
+
+<body>
+
+  <h1>Panel Encuestado</h1>
+
+  <p>
+    Bienvenido/a {{ request.user.username }}
+  </p>
+
+  <p>
+    Rol: {{ request.user.get_rol_display }}
+  </p>
+
+  <h2>Funciones disponibles</h2>
+
+  <ul>
+    <li>Consultar encuestas disponibles</li>
+    <li>Responder encuestas</li>
+  </ul>
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+
+    <button type="submit">
+      Cerrar sesión
+    </button>
+  </form>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Insight Research | Iniciar sesión</title>
+</head>
+
+<body>
+
+  <h1>Insight Research</h1>
+
+  <h2>Plataforma de Encuestas en Línea</h2>
+
+  <h3>Iniciar sesión</h3>
+
+  {% if form.errors %}
+  <p>
+    Usuario o contraseña incorrectos.
+  </p>
+  {% endif %}
+
+  <form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+      Ingresar
+    </button>
+
+  </form>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Analista</title>
+</head>
+
+<body>
+
+  <h1>Panel Analista</h1>
+
+  <p>
+    Bienvenido/a {{ request.user.username }}
+  </p>
+
+  <p>
+    Rol: {{ request.user.get_rol_display }}
+  </p>
+
+  <h2>Funciones disponibles</h2>
+
+  <ul>
+    <li>Revisar resultados</li>
+    <li>Analizar resultados</li>
+    <li>Generar informes ejecutivos</li>
+  </ul>
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+
+    <button type="submit">
+      Cerrar sesión
+    </button>
+  </form>
+
+</body>
+
+</html>

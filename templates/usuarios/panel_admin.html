@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Administrador</title>
+</head>
+
+<body>
+
+  <h1>Panel Administrador</h1>
+
+  <p>
+    Bienvenido/a {{ request.user.username }}
+  </p>
+
+  <p>
+    Rol: {{ request.user.get_rol_display }}
+  </p>
+
+  <h2>Funciones disponibles</h2>
+
+  <ul>
+    <li>Crear encuestas</li>
+    <li>Gestionar y modificar encuestas</li>
+    <li>Gestionar usuarios y roles</li>
+  </ul>
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+
+    <button type="submit">
+      Cerrar sesión
+    </button>
+  </form>
+
+</body>
+
+</html>
