@@ -1,258 +1,132 @@
-# Plataforma de Encuestas en Línea — Insight Research
+# Plataforma de Encuestas - Insight Research
 
-Prototipo funcional desarrollado para la asignatura **Ingeniería de Software**, correspondiente a la Evaluación 4: Desarrollo de Prototipo y Diseño de Arquitectura de Software.
+Proyecto desarrollado para la asignatura de Ingeniería de Software.
 
-## Descripción
-
-Insight Research requiere una plataforma centralizada para administrar estudios y encuestas en línea, permitiendo trabajar con encuestas anónimas o identificadas, restricciones por grupos de participantes, distintos tipos de preguntas y períodos de disponibilidad.
-
-La plataforma contempla cuatro tipos de usuario:
-
-- Administrador
-- Analista
-- Cliente
-- Encuestado
-
-Cada rol posee permisos y funcionalidades diferenciadas dentro del sistema.
-
-## Funcionalidades implementadas
-
-### Administrador
-
-- Inicio de sesión.
-- Gestión de usuarios y roles.
-- Creación de encuestas.
-- Edición de encuestas.
-- Configuración de modalidad anónima o identificada.
-- Configuración de fechas de inicio y término.
-- Activación y desactivación de encuestas.
-- Creación de grupos de participantes.
-- Restricción de encuestas por grupos.
-- Creación de preguntas.
-- Tipos de pregunta:
-  - Texto abierto.
-  - Opción múltiple.
-  - Selección única.
-  - Escala Likert.
-- Creación de alternativas para preguntas.
-
-### Encuestado
-
-- Consulta de encuestas disponibles.
-- Validación de período de disponibilidad.
-- Restricción de acceso según grupo.
-- Respuesta de encuestas.
-- Registro persistente de respuestas.
-- Soporte para encuestas anónimas e identificadas.
-- Validación de preguntas obligatorias.
-
-### Analista
-
-El módulo se encuentra preparado para incorporar:
-
-- Análisis de resultados.
-- Generación de reportes ejecutivos.
-
-### Cliente
-
-El módulo se encuentra preparado para incorporar:
-
-- Revisión y aprobación de reportes.
-- Consulta de informes y análisis finales.
-
-## Tecnologías utilizadas
-
-- Python
-- Django 6.1
-- SQLite
-- HTML5
-- CSS3
-- Bootstrap 5
-- Git
-- GitHub
-
-## Arquitectura del proyecto
-
-El prototipo utiliza una arquitectura modular basada en Django.
-
-Los módulos principales son:
-
-```text
-usuarios/
-encuestas/
-respuestas/
-reportes/
-```
-
-Cada aplicación concentra responsabilidades específicas del sistema.
-
-La interfaz utiliza templates de Django y una plantilla base compartida para mantener navegación y diseño consistentes.
-
-La persistencia se realiza mediante Django ORM y SQLite durante el desarrollo del prototipo.
-
-La documentación detallada de arquitectura se encuentra en:
-
-```text
-docs/arquitectura/
-```
-
-## Seguridad
-
-El prototipo incorpora medidas de seguridad como:
-
-- Autenticación mediante Django.
-- Contraseñas almacenadas mediante hashing.
-- Control de acceso basado en roles.
-- Protección CSRF.
-- Validación de formularios.
-- Uso de Django ORM para acceso a datos.
-- Protección contra carga en iframes.
-- Cookies de sesión protegidas.
-- Expiración de sesión después de 30 minutos.
-- Configuración preparada para HTTPS en producción.
-- Variables sensibles almacenadas mediante variables de entorno.
-- Archivo `.env` excluido del repositorio.
-
-El archivo `.env.example` documenta las variables necesarias sin exponer información sensible.
-
-## Instalación
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/TiareChaperon/plataforma-encuestas-insight-research.git
-```
-
-### 2. Ingresar al proyecto
-
-```bash
-cd plataforma-encuestas-insight-research
-```
-
-### 3. Crear entorno virtual
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activar entorno virtual
-
-Windows:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-### 5. Instalar dependencias
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Crear archivo `.env`
-
-Utilizar `.env.example` como referencia.
-
-Ejemplo:
-
-```env
-DJANGO_SECRET_KEY=tu_clave_secreta
-DJANGO_DEBUG=True
-```
-
-### 7. Ejecutar migraciones
-
-```bash
-python manage.py migrate
-```
-
-### 8. Crear administrador
-
-```bash
-python manage.py createsuperuser
-```
-
-Después de crear el usuario, se debe asignar el rol **Administrador**.
-
-### 9. Ejecutar el servidor
-
-```bash
-python manage.py runserver
-```
-
-Abrir:
-
-```text
-http://127.0.0.1:8000/
-```
-
-## Estructura principal
-
-```text
-plataforma-encuestas-insight-research/
-│
-├── config/
-├── encuestas/
-├── reportes/
-├── respuestas/
-├── usuarios/
-├── static/
-├── templates/
-│
-├── docs/
-│   ├── arquitectura/
-│   └── entregas_anteriores/
-│
-├── evidencias/
-│   ├── administrador/
-│   ├── encuestado/
-│   ├── seguridad/
-│   └── pruebas/
-│
-├── .env.example
-├── .gitignore
-├── manage.py
-├── requirements.txt
-└── README.md
-```
-
-## Evidencias
-
-Las evidencias del funcionamiento del prototipo se encuentran organizadas en:
-
-```text
-evidencias/
-```
-
-Incluyen capturas relacionadas con:
-
-- Administración.
-- Flujo del encuestado.
-- Validaciones.
-- Seguridad.
-- Restricciones de acceso.
-
-## Documentación
-
-Las entregas anteriores del proyecto se almacenan en:
-
-```text
-docs/entregas_anteriores/
-```
-
-La documentación y el diagrama de arquitectura se almacenan en:
-
-```text
-docs/arquitectura/
-```
+La idea del sistema es centralizar la creación y aplicación de encuestas para Insight Research, permitiendo trabajar con distintos tipos de usuarios, encuestas anónimas o identificadas, grupos de participantes y diferentes tipos de preguntas.
 
 ## Integrantes
 
 - Tiare Chaperón
 - Shanttal Montero
 
-## Trabajo colaborativo
+## Tecnologías utilizadas
 
-El desarrollo se realiza mediante Git y GitHub.
+- Python
+- Django
+- SQLite
+- HTML
+- CSS
+- Bootstrap
+- Git y GitHub
 
-La participación de los integrantes queda registrada mediante commits y contribuciones individuales en el repositorio.
+## Roles del sistema
+
+El sistema trabaja con cuatro roles:
+
+- **Administrador:** gestiona usuarios, roles, encuestas, preguntas y grupos.
+- **Analista:** revisa resultados y trabaja con los reportes.
+- **Cliente:** revisa reportes e informes finales.
+- **Encuestado:** consulta y responde las encuestas que tiene disponibles.
+
+## Funcionalidades desarrolladas
+
+Actualmente se encuentra implementado:
+
+- Inicio y cierre de sesión.
+- Control de acceso según rol.
+- Gestión de usuarios.
+- Creación y edición de encuestas.
+- Encuestas anónimas e identificadas.
+- Fechas de inicio y término.
+- Creación de grupos de participantes.
+- Restricción de encuestas según grupo.
+- Creación de preguntas.
+- Preguntas de texto abierto.
+- Opción múltiple.
+- Selección única.
+- Escala Likert.
+- Registro de respuestas.
+- Validación de preguntas obligatorias.
+- Persistencia de los datos.
+
+Las funciones relacionadas con análisis de resultados y reportes continúan en desarrollo.
+
+## Estructura del proyecto
+
+Las principales aplicaciones de Django son:
+
+- usuarios/
+- encuestas/
+- respuestas/
+- reportes/
+
+Además, el proyecto contiene las carpetas:
+
+- docs/arquitectura/
+- docs/entregas_anteriores/
+- evidencias/administrador/
+- evidencias/encuestado/
+- evidencias/seguridad/
+- evidencias/pruebas/
+
+En `docs` se guarda la documentación del proyecto y en `evidencias` las capturas utilizadas para demostrar el funcionamiento del prototipo.
+
+## Seguridad
+
+Se implementaron algunas medidas básicas de seguridad, entre ellas:
+
+- Autenticación de usuarios.
+- Contraseñas protegidas por Django.
+- Control de acceso según rol.
+- Protección CSRF en formularios.
+- Validación de datos ingresados.
+- Sesiones con duración limitada.
+- Variables sensibles almacenadas en un archivo `.env`.
+- `.env` excluido del repositorio.
+- Configuración preparada para utilizar HTTPS en producción.
+
+## Cómo ejecutar el proyecto
+
+1. Clonar el repositorio:
+
+`git clone https://github.com/TiareChaperon/plataforma-encuestas-insight-research.git`
+
+2. Entrar a la carpeta del proyecto:
+
+`cd plataforma-encuestas-insight-research`
+
+3. Crear el entorno virtual:
+
+`python -m venv .venv`
+
+4. Activar el entorno virtual en Windows:
+
+`.venv\Scripts\Activate.ps1`
+
+5. Instalar las dependencias:
+
+`pip install -r requirements.txt`
+
+6. Crear un archivo `.env` utilizando `.env.example` como referencia.
+
+El archivo debe contener las variables `DJANGO_SECRET_KEY` y `DJANGO_DEBUG`.
+
+7. Ejecutar las migraciones:
+
+`python manage.py migrate`
+
+8. Crear un superusuario si es necesario:
+
+`python manage.py createsuperuser`
+
+9. Iniciar el servidor:
+
+`python manage.py runserver`
+
+La aplicación quedará disponible en:
+
+`http://127.0.0.1:8000/`
+
+## Documentación
+
+La documentación anterior del proyecto se encuentra en `docs/entregas_anteriores/
