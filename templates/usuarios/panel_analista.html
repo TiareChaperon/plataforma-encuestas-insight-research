@@ -20,7 +20,108 @@
 
   <h2>Funciones disponibles</h2>
 
-  <ul>
+  <ul>{% extends "base.html" %}
+
+    {% block title %}
+    Panel Analista | Insight Research
+    {% endblock %}
+
+    {% block content %}
+
+    <div class="mb-4">
+
+      <h1 class="titulo-seccion mb-2">
+        Panel Analista
+      </h1>
+
+      <p class="text-muted">
+        Bienvenido/a,
+        <strong>{{ request.user.username }}</strong>.
+        Desde aquí podrás revisar resultados y generar reportes.
+      </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <div class="card shadow-sm tarjeta-funcion h-100">
+
+          <div class="card-body p-4">
+
+            <h4 class="fw-bold">
+              Resultados de encuestas
+            </h4>
+
+            <p class="text-muted">
+              Revisa y analiza las respuestas
+              registradas en las encuestas.
+            </p>
+
+            <button class="btn btn-outline-primary" disabled>
+              Analizar resultados
+            </button>
+
+            <div class="form-text mt-2">
+              Funcionalidad en desarrollo.
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <div class="card shadow-sm tarjeta-funcion h-100">
+
+          <div class="card-body p-4">
+
+            <h4 class="fw-bold">
+              Reportes ejecutivos
+            </h4>
+
+            <p class="text-muted">
+              Genera reportes con resultados,
+              conclusiones y recomendaciones.
+            </p>
+
+            <button class="btn btn-outline-primary" disabled>
+              Gestionar reportes
+            </button>
+
+            <div class="form-text mt-2">
+              Funcionalidad en desarrollo.
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="mt-4">
+
+      <form method="post" action="{% url 'logout' %}">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-outline-danger">
+          Cerrar sesión
+        </button>
+
+      </form>
+
+    </div>
+
+    {% endblock %}
     <li>Revisar resultados</li>
     <li>Analizar resultados</li>
     <li>Generar informes ejecutivos</li>
