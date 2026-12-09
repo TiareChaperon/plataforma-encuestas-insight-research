@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>Encuestas</title>
+</head>
+
+<body>
+
+  <h1>Encuestas registradas</h1>
+
+  <a href="{% url 'crear_encuesta' %}">
+    Crear nueva encuesta
+  </a>
+
+  <br><br>
+
+  {% if encuestas %}
+
+  <table border="1" cellpadding="8">
+
+    <thead>
+
+      <tr>
+        <th>Título</th>
+        <th>Modalidad</th>
+        <th>Inicio</th>
+        <th>Término</th>
+        <th>Creada por</th>
+        <th>Estado</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      {% for encuesta in encuestas %}
+
+      <tr>
+
+        <td>
+          {{ encuesta.titulo }}
+        </td>
+
+        <td>
+          {{ encuesta.get_modalidad_display }}
+        </td>
+
+        <td>
+          {{ encuesta.fecha_inicio }}
+        </td>
+
+        <td>
+          {{ encuesta.fecha_termino }}
+        </td>
+
+        <td>
+          {{ encuesta.creada_por.username }}
+        </td>
+
+        <td>
+
+          {% if encuesta.activa %}
+          Activa
+          {% else %}
+          Inactiva
+          {% endif %}
+
+        </td>
+
+      </tr>
+
+      {% endfor %}
+
+    </tbody>
+
+  </table>
+
+  {% else %}
+
+  <p>
+    No existen encuestas registradas.
+  </p>
+
+  {% endif %}
+
+  <br>
+
+  <a href="{% url 'panel_admin' %}">
+    Volver al panel
+  </a>
+
+</body>
+
+</html>

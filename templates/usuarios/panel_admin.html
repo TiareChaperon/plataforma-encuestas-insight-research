@@ -21,9 +21,23 @@
   <h2>Funciones disponibles</h2>
 
   <ul>
-    <li>Crear encuestas</li>
-    <li>Gestionar y modificar encuestas</li>
-    <li>Gestionar usuarios y roles</li>
+
+    <li>
+      <a href="{% url 'crear_encuesta' %}">
+        Crear encuesta
+      </a>
+    </li>
+
+    <li>
+      <a href="{% url 'lista_encuestas' %}">
+        Gestionar y modificar encuestas
+      </a>
+    </li>
+
+    <li>
+      Gestionar usuarios y roles
+    </li>
+
   </ul>
 
   <form method="post" action="{% url 'logout' %}">

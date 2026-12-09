@@ -4,6 +4,7 @@ from django.views.generic import RedirectView
 
 
 urlpatterns = [
+
     path(
         "",
         RedirectView.as_view(
@@ -20,5 +21,10 @@ urlpatterns = [
     path(
         "",
         include("usuarios.urls")
+    ),
+
+    path(
+        "encuestas/",
+        include("encuestas.urls")
     ),
 ]
