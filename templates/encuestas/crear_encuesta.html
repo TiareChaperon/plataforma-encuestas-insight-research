@@ -1,45 +1,141 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
+{% block title %}
+Crear encuesta | Insight Research
+{% endblock %}
 
-  <title>Crear Encuesta</title>
-</head>
+{% block content %}
 
-<body>
+<div class="contenedor-formulario">
 
-  <h1>Crear Encuesta</h1>
+  <div class="mb-4">
+    <h1 class="titulo-seccion mb-2">
+      Crear encuesta
+    </h1>
 
-  <p>
-    Administrador:
-    {{ request.user.username }}
-  </p>
+    <p class="text-muted">
+      Completa la información principal de la nueva encuesta.
+    </p>
+  </div>
 
-  <form method="post">
 
-    {% csrf_token %}
+  <div class="card shadow-sm">
 
-    {{ form.as_p }}
+    <div class="card-body p-4">
 
-    <button type="submit">
-      Guardar encuesta
-    </button>
+      <form method="post">
 
-  </form>
+        {% csrf_token %}
 
-  <br>
 
-  <a href="{% url 'lista_encuestas' %}">
-    Ver encuestas
-  </a>
+        {% if form.non_field_errors %}
 
-  <br><br>
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
 
-  <a href="{% url 'panel_admin' %}">
-    Volver al panel
-  </a>
+        {% endif %}
 
-</body>
 
-</html>
+        {% for field in form %}
+
+        <div class="mb-3">
+
+          {% if field.name == "grupos_permitidos" %}
+
+          <label class="form-label fw-semibold">
+            {{ field.label }}
+          </label>
+
+          <div class="border rounded p-3 bg-light">
+
+            {% for checkbox in field %}
+
+            <div class="form-check mb-2">
+
+              {{ checkbox.tag }}
+
+              <label class="form-check-label" for="{{ checkbox.id_for_label }}">
+                {{ checkbox.choice_label }}
+              </label>
+
+            </div>
+
+            {% empty %}
+
+            <span class="text-muted">
+              No existen grupos registrados.
+            </span>
+
+            {% endfor %}
+
+          </div>
+
+
+          {% elif field.name == "activa" %}
+
+          <div class="form-check mt-3">
+
+            {{ field }}
+
+            <label class="form-check-label fw-semibold" for="{{ field.id_for_label }}">
+              {{ field.label }}
+            </label>
+
+          </div>
+
+
+          {% else %}
+
+          <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% endif %}
+
+
+          {% if field.help_text %}
+
+          <div class="form-text">
+            {{ field.help_text }}
+          </div>
+
+          {% endif %}
+
+
+          {% for error in field.errors %}
+
+          <div class="text-danger small mt-1">
+            {{ error }}
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+
+        <div class="d-flex gap-2 mt-4">
+
+          <button type="submit" class="btn btn-primary">
+            Guardar encuesta
+          </button>
+
+          <a href="{% url 'lista_encuestas' %}" class="btn btn-outline-secondary">
+            Cancelar
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

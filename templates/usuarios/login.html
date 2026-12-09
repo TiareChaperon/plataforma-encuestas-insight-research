@@ -1,39 +1,88 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}
+Iniciar sesión | Insight Research
+{% endblock %}
 
-  <title>Insight Research | Iniciar sesión</title>
-</head>
+{% block content %}
 
-<body>
+<div class="row justify-content-center">
 
-  <h1>Insight Research</h1>
+  <div class="col-md-6 col-lg-5">
 
-  <h2>Plataforma de Encuestas en Línea</h2>
+    <div class="card shadow-sm">
 
-  <h3>Iniciar sesión</h3>
+      <div class="card-body p-5">
 
-  {% if form.errors %}
-  <p>
-    Usuario o contraseña incorrectos.
-  </p>
-  {% endif %}
+        <div class="text-center mb-4">
 
-  <form method="post">
+          <h1 class="h3 fw-bold">
+            Plataforma de Encuestas
+          </h1>
 
-    {% csrf_token %}
+          <p class="text-muted">
+            Inicia sesión para continuar
+          </p>
 
-    {{ form.as_p }}
+        </div>
 
-    <button type="submit">
-      Ingresar
-    </button>
 
-  </form>
+        {% if form.errors %}
 
-</body>
+        <div class="alert alert-danger">
 
-</html>
+          Usuario o contraseña incorrectos.
+
+        </div>
+
+        {% endif %}
+
+
+        <form method="post">
+
+          {% csrf_token %}
+
+
+          <div class="mb-3">
+
+            <label for="{{ form.username.id_for_label }}" class="form-label">
+              Usuario
+            </label>
+
+            <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
+              class="form-control" autocomplete="username" required>
+
+          </div>
+
+
+          <div class="mb-4">
+
+            <label for="{{ form.password.id_for_label }}" class="form-label">
+              Contraseña
+            </label>
+
+            <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
+              class="form-control" autocomplete="current-password" required>
+
+          </div>
+
+
+          <div class="d-grid">
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              Iniciar sesión
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

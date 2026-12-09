@@ -1,33 +1,122 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Crear grupo</title>
-</head>
+{% block title %}
+Crear grupo | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Crear Grupo de Participantes</h1>
+<div class="contenedor-formulario">
 
-  <form method="post">
+  <div class="mb-4">
 
-    {% csrf_token %}
+    <h1 class="titulo-seccion mb-2">
+      Crear grupo de participantes
+    </h1>
 
-    {{ form.as_p }}
+    <p class="text-muted">
+      Define un grupo y selecciona los usuarios
+      que podrán acceder a las encuestas restringidas.
+    </p>
 
-    <button type="submit">
-      Crear grupo
-    </button>
+  </div>
 
-  </form>
 
-  <br>
+  <div class="card shadow-sm">
 
-  <a href="{% url 'lista_grupos' %}">
-    Volver a grupos
-  </a>
+    <div class="card-body p-4">
 
-</body>
+      <form method="post">
 
-</html>
+        {% csrf_token %}
+
+
+        {% if form.non_field_errors %}
+
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+
+        {% endif %}
+
+
+        {% for field in form %}
+
+        <div class="mb-3">
+
+          {% if field.name == "participantes" %}
+
+          <label class="form-label fw-semibold">
+            {{ field.label }}
+          </label>
+
+          <div class="border rounded p-3 bg-light">
+
+            {% for checkbox in field %}
+
+            <div class="form-check mb-2">
+
+              {{ checkbox.tag }}
+
+              <label class="form-check-label" for="{{ checkbox.id_for_label }}">
+                {{ checkbox.choice_label }}
+              </label>
+
+            </div>
+
+            {% empty %}
+
+            <p class="text-muted mb-0">
+              No existen usuarios con rol Encuestado.
+            </p>
+
+            {% endfor %}
+
+          </div>
+
+
+          {% else %}
+
+          <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% endif %}
+
+
+          {% for error in field.errors %}
+
+          <div class="text-danger small mt-1">
+            {{ error }}
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+
+        <div class="d-flex gap-2 mt-4">
+
+          <button type="submit" class="btn btn-primary">
+            Guardar grupo
+          </button>
+
+          <a href="{% url 'lista_grupos' %}" class="btn btn-outline-secondary">
+            Cancelar
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

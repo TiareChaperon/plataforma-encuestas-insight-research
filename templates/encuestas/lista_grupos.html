@@ -1,68 +1,136 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Grupos</title>
-</head>
+{% block title %}
+Grupos de participantes | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Grupos de Participantes</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-  <a href="{% url 'crear_grupo' %}">
-    Crear nuevo grupo
+  <div>
+    <h1 class="titulo-seccion mb-1">
+      Grupos de participantes
+    </h1>
+
+    <p class="text-muted mb-0">
+      Administra los grupos utilizados para restringir
+      el acceso a determinadas encuestas.
+    </p>
+  </div>
+
+  <a href="{% url 'crear_grupo' %}" class="btn btn-primary">
+    + Crear grupo
   </a>
 
-  <br><br>
+</div>
+
+
+{% if grupos %}
+
+<div class="row g-4">
 
   {% for grupo in grupos %}
 
-  <h3>
-    {{ grupo.nombre }}
-  </h3>
+  <div class="col-md-6">
 
-  <p>
-    {{ grupo.descripcion }}
-  </p>
+    <div class="card shadow-sm h-100">
 
-  <strong>
-    Participantes:
-  </strong>
+      <div class="card-body p-4">
 
-  <ul>
+        <h4 class="fw-bold mb-2">
+          {{ grupo.nombre }}
+        </h4>
 
-    {% for participante in grupo.participantes.all %}
 
-    <li>
-      {{ participante.username }}
-    </li>
+        {% if grupo.descripcion %}
 
-    {% empty %}
+        <p class="text-muted">
+          {{ grupo.descripcion }}
+        </p>
 
-    <li>
-      Sin participantes
-    </li>
+        {% else %}
 
-    {% endfor %}
+        <p class="text-muted">
+          Sin descripción.
+        </p>
 
-  </ul>
+        {% endif %}
 
-  <hr>
 
-  {% empty %}
+        <hr>
 
-  <p>
-    No existen grupos registrados.
-  </p>
+
+        <p class="fw-semibold mb-2">
+          Participantes
+        </p>
+
+
+        {% if grupo.participantes.all %}
+
+        <div class="d-flex gap-2 flex-wrap">
+
+          {% for participante in grupo.participantes.all %}
+
+          <span class="badge bg-light text-dark border">
+            {{ participante.username }}
+          </span>
+
+          {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="text-muted mb-0">
+          Este grupo no tiene participantes asignados.
+        </p>
+
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
 
   {% endfor %}
 
+</div>
 
-  <a href="{% url 'panel_admin' %}">
+
+{% else %}
+
+<div class="card shadow-sm">
+
+  <div class="card-body p-5 text-center">
+
+    <h4>
+      No existen grupos registrados
+    </h4>
+
+    <p class="text-muted">
+      Crea un grupo para comenzar a restringir
+      encuestas por participantes.
+    </p>
+
+    <a href="{% url 'crear_grupo' %}" class="btn btn-primary">
+      Crear grupo
+    </a>
+
+  </div>
+
+</div>
+
+{% endif %}
+
+
+<div class="mt-4">
+
+  <a href="{% url 'panel_admin' %}" class="btn btn-outline-secondary">
     Volver al panel
   </a>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

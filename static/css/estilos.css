@@ -1,0 +1,43 @@
+body {
+  background-color: #f5f7fb;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+}
+
+.table {
+  background-color: white;
+}
+
+.titulo-seccion {
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.tarjeta-funcion {
+  transition: 0.2s;
+}
+
+.tarjeta-funcion:hover {
+  transform: translateY(-3px);
+}
+
+.contenedor-formulario {
+  max-width: 700px;
+  margin: auto;
+}

@@ -1,40 +1,138 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Agregar pregunta</title>
-</head>
+{% block title %}
+Agregar pregunta | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Agregar Pregunta</h1>
+<div class="contenedor-formulario">
 
-  <p>
-    Encuesta:
-    <strong>
-      {{ encuesta.titulo }}
-    </strong>
-  </p>
+  <div class="mb-4">
 
-  <form method="post">
+    <h1 class="titulo-seccion mb-2">
+      Agregar pregunta
+    </h1>
 
-    {% csrf_token %}
+    <p class="text-muted">
+      Encuesta:
+      <strong>{{ encuesta.titulo }}</strong>
+    </p>
 
-    {{ form.as_p }}
+  </div>
 
-    <button type="submit">
-      Guardar pregunta
-    </button>
 
-  </form>
+  <div class="card shadow-sm">
 
-  <br>
+    <div class="card-body p-4">
 
-  <a href="{% url 'detalle_encuesta' encuesta.id %}">
-    Volver a la encuesta
-  </a>
+      <form method="post">
 
-</body>
+        {% csrf_token %}
 
-</html>
+        {% if form.non_field_errors %}
+
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+
+        {% endif %}
+
+
+        {% for field in form %}
+
+        <div class="mb-3">
+
+          {% if field.name == "obligatoria" %}
+
+          <div class="form-check mt-3">
+
+            {{ field }}
+
+            <label class="form-check-label fw-semibold" for="{{ field.id_for_label }}">
+              {{ field.label }}
+            </label>
+
+          </div>
+
+          {% else %}
+
+          <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% endif %}
+
+
+          {% if field.help_text %}
+
+          <div class="form-text">
+            {{ field.help_text }}
+          </div>
+
+          {% endif %}
+
+
+          {% for error in field.errors %}
+
+          <div class="text-danger small mt-1">
+            {{ error }}
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+
+        <div class="alert alert-light border mt-4">
+
+          <strong>Tipos de pregunta disponibles</strong>
+
+          <ul class="mb-0 mt-2">
+
+            <li>
+              Texto abierto
+            </li>
+
+            <li>
+              Opción múltiple
+            </li>
+
+            <li>
+              Selección única
+            </li>
+
+            <li>
+              Escala Likert
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="d-flex gap-2 mt-4">
+
+          <button type="submit" class="btn btn-primary">
+            Guardar pregunta
+          </button>
+
+          <a href="{% url 'detalle_encuesta' encuesta.id %}" class="btn btn-outline-secondary">
+            Cancelar
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

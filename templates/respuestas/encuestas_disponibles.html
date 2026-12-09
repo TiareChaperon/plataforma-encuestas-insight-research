@@ -1,68 +1,112 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Encuestas disponibles</title>
-</head>
+{% block title %}
+Encuestas disponibles | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Encuestas disponibles</h1>
+<div class="mb-4">
 
-  <p>
+  <h1 class="titulo-seccion">
+    Encuestas disponibles
+  </h1>
+
+  <p class="text-muted">
     Usuario:
-    {{ request.user.username }}
+    <strong>{{ request.user.username }}</strong>
   </p>
+
+</div>
+
+
+{% if encuestas %}
+
+<div class="row g-4">
 
   {% for encuesta in encuestas %}
 
-  <h2>
-    {{ encuesta.titulo }}
-  </h2>
+  <div class="col-md-6 col-lg-5">
 
-  <p>
-    {{ encuesta.descripcion }}
-  </p>
+    <div class="card shadow-sm tarjeta-funcion h-100">
 
-  <p>
-    Modalidad:
-    {{ encuesta.get_modalidad_display }}
-  </p>
+      <div class="card-body p-4">
 
-  <p>
-    Disponible hasta:
-    {{ encuesta.fecha_termino }}
-  </p>
+        <h4 class="fw-bold mb-3">
+          {{ encuesta.titulo }}
+        </h4>
 
-  {% if encuesta.id in respondidas %}
+        {% if encuesta.descripcion %}
 
-  <strong>
-    Encuesta respondida
-  </strong>
+        <p class="text-muted">
+          {{ encuesta.descripcion }}
+        </p>
 
-  {% else %}
+        {% endif %}
 
-  <a href="{% url 'responder_encuesta' encuesta.id %}">
-    Responder encuesta
-  </a>
 
-  {% endif %}
+        <div class="mb-3">
 
-  <hr>
+          <span class="badge bg-primary">
+            {{ encuesta.get_modalidad_display }}
+          </span>
 
-  {% empty %}
+        </div>
 
-  <p>
-    No tienes encuestas disponibles.
-  </p>
+
+        <p class="mb-2">
+
+          <strong>
+            Disponible hasta:
+          </strong>
+
+          {{ encuesta.fecha_termino }}
+
+        </p>
+
+
+        <a href="{% url 'responder_encuesta' encuesta.id %}" class="btn btn-primary mt-3">
+          Responder encuesta
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
 
   {% endfor %}
 
-  <a href="{% url 'panel_encuestado' %}">
+</div>
+
+{% else %}
+
+<div class="card shadow-sm">
+
+  <div class="card-body p-4">
+
+    <h4 class="mb-2">
+      No tienes encuestas disponibles
+    </h4>
+
+    <p class="text-muted mb-0">
+      Actualmente no existen encuestas activas disponibles
+      para tu usuario o grupo de participación.
+    </p>
+
+  </div>
+
+</div>
+
+{% endif %}
+
+
+<div class="mt-4">
+
+  <a href="{% url 'panel_encuestado' %}" class="btn btn-outline-secondary">
     Volver al panel
   </a>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

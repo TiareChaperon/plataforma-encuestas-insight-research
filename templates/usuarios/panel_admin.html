@@ -1,87 +1,146 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
+{% block title %}
+Panel Administrador
+{% endblock %}
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>
-    Panel Administrador
-  </title>
-</head>
+{% block content %}
 
-<body>
+<div class="mb-4">
 
-  <h1>
+  <h1 class="titulo-seccion">
     Panel Administrador
   </h1>
 
-  <p>
-    Bienvenido/a
-    {{ request.user.username }}
+  <p class="text-muted">
+    Bienvenido/a,
+    <strong>{{ request.user.username }}</strong>
   </p>
 
-  <p>
-    Rol:
-    {{ request.user.get_rol_display }}
-  </p>
+</div>
 
 
-  <h2>
-    Funciones disponibles
-  </h2>
+<div class="row g-4">
 
-  <ul>
+  <div class="col-md-6">
 
-    <li>
+    <div class="card shadow-sm tarjeta-funcion h-100">
 
-      <a href="{% url 'crear_encuesta' %}">
-        Crear encuesta
-      </a>
+      <div class="card-body">
 
-    </li>
+        <h4>
+          Crear encuesta
+        </h4>
 
+        <p class="text-muted">
+          Registra una nueva encuesta y configura
+          su modalidad y período de disponibilidad.
+        </p>
 
-    <li>
+        <a href="{% url 'crear_encuesta' %}" class="btn btn-primary">
+          Crear encuesta
+        </a>
 
-      <a href="{% url 'lista_encuestas' %}">
-        Gestionar y modificar encuestas
-      </a>
+      </div>
 
-    </li>
+    </div>
 
-
-    <li>
-
-      <a href="{% url 'lista_grupos' %}">
-        Gestionar grupos de participantes
-      </a>
-
-    </li>
+  </div>
 
 
-    <li>
+  <div class="col-md-6">
 
-      <a href="{% url 'lista_usuarios' %}">
-        Gestionar usuarios y roles
-      </a>
+    <div class="card shadow-sm tarjeta-funcion h-100">
 
-    </li>
+      <div class="card-body">
 
-  </ul>
+        <h4>
+          Gestionar encuestas
+        </h4>
 
+        <p class="text-muted">
+          Consulta, modifica y administra
+          las encuestas registradas.
+        </p>
+
+        <a href="{% url 'lista_encuestas' %}" class="btn btn-outline-primary">
+          Ver encuestas
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="col-md-6">
+
+    <div class="card shadow-sm tarjeta-funcion h-100">
+
+      <div class="card-body">
+
+        <h4>
+          Grupos de participantes
+        </h4>
+
+        <p class="text-muted">
+          Define grupos y controla qué participantes
+          pueden acceder a determinadas encuestas.
+        </p>
+
+        <a href="{% url 'lista_grupos' %}" class="btn btn-outline-primary">
+          Gestionar grupos
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="col-md-6">
+
+    <div class="card shadow-sm tarjeta-funcion h-100">
+
+      <div class="card-body">
+
+        <h4>
+          Usuarios y roles
+        </h4>
+
+        <p class="text-muted">
+          Administra usuarios y asigna
+          los roles disponibles en la plataforma.
+        </p>
+
+        <a href="{% url 'lista_usuarios' %}" class="btn btn-outline-primary">
+          Gestionar usuarios
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="mt-5">
 
   <form method="post" action="{% url 'logout' %}">
 
     {% csrf_token %}
 
-    <button type="submit">
+    <button type="submit" class="btn btn-danger">
       Cerrar sesión
     </button>
 
   </form>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

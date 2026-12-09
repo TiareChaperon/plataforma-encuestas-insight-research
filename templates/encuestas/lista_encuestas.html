@@ -1,111 +1,182 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Encuestas</title>
-</head>
+{% block title %}
+Gestionar encuestas | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Encuestas registradas</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-  <a href="{% url 'crear_encuesta' %}">
-    Crear nueva encuesta
+  <div>
+    <h1 class="titulo-seccion mb-1">
+      Gestión de encuestas
+    </h1>
+
+    <p class="text-muted mb-0">
+      Consulta y administra las encuestas registradas.
+    </p>
+  </div>
+
+  <a href="{% url 'crear_encuesta' %}" class="btn btn-primary">
+    + Crear encuesta
   </a>
 
-  <br><br>
+</div>
 
-  {% if encuestas %}
 
-  <table border="1" cellpadding="8">
+{% if encuestas %}
 
-    <thead>
+<div class="card shadow-sm">
 
-      <tr>
-        <th>Título</th>
-        <th>Modalidad</th>
-        <th>Inicio</th>
-        <th>Término</th>
-        <th>Creada por</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
+  <div class="card-body p-0">
 
-    </thead>
+    <div class="table-responsive">
 
-    <tbody>
+      <table class="table table-hover align-middle mb-0">
 
-      {% for encuesta in encuestas %}
+        <thead class="table-light">
 
-      <tr>
+          <tr>
+            <th class="p-3">Título</th>
+            <th>Modalidad</th>
+            <th>Inicio</th>
+            <th>Término</th>
+            <th>Estado</th>
+            <th class="text-end pe-3">Acciones</th>
+          </tr>
 
-        <td>
-          {{ encuesta.titulo }}
-        </td>
+        </thead>
 
-        <td>
-          {{ encuesta.get_modalidad_display }}
-        </td>
 
-        <td>
-          {{ encuesta.fecha_inicio }}
-        </td>
+        <tbody>
 
-        <td>
-          {{ encuesta.fecha_termino }}
-        </td>
+          {% for encuesta in encuestas %}
 
-        <td>
-          {{ encuesta.creada_por.username }}
-        </td>
+          <tr>
 
-        <td>
+            <td class="p-3">
 
-          {% if encuesta.activa %}
-          Activa
-          {% else %}
-          Inactiva
-          {% endif %}
+              <strong>
+                {{ encuesta.titulo }}
+              </strong>
 
-        </td>
+              {% if encuesta.descripcion %}
 
-        <td>
+              <div class="text-muted small mt-1">
+                {{ encuesta.descripcion|truncatechars:60 }}
+              </div>
 
-          <a href="{% url 'detalle_encuesta' encuesta.id %}">
-            Ver
-          </a>
+              {% endif %}
 
-          |
+            </td>
 
-          <a href="{% url 'editar_encuesta' encuesta.id %}">
-            Editar
-          </a>
 
-        </td>
+            <td>
 
-      </tr>
+              {% if encuesta.modalidad == "ANONIMA" %}
 
-      {% endfor %}
+              <span class="badge bg-info text-dark">
+                Anónima
+              </span>
 
-    </tbody>
+              {% else %}
 
-  </table>
+              <span class="badge bg-secondary">
+                Identificada
+              </span>
 
-  {% else %}
+              {% endif %}
 
-  <p>
-    No existen encuestas registradas.
-  </p>
+            </td>
 
-  {% endif %}
 
-  <br>
+            <td>
+              {{ encuesta.fecha_inicio }}
+            </td>
 
-  <a href="{% url 'panel_admin' %}">
+
+            <td>
+              {{ encuesta.fecha_termino }}
+            </td>
+
+
+            <td>
+
+              {% if encuesta.activa %}
+
+              <span class="badge bg-success">
+                Activa
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-danger">
+                Inactiva
+              </span>
+
+              {% endif %}
+
+            </td>
+
+
+            <td class="text-end pe-3">
+
+              <a href="{% url 'detalle_encuesta' encuesta.id %}" class="btn btn-sm btn-outline-primary">
+                Ver
+              </a>
+
+              <a href="{% url 'editar_encuesta' encuesta.id %}" class="btn btn-sm btn-outline-secondary">
+                Editar
+              </a>
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="card shadow-sm">
+
+  <div class="card-body p-5 text-center">
+
+    <h4>
+      No existen encuestas registradas
+    </h4>
+
+    <p class="text-muted">
+      Crea la primera encuesta para comenzar.
+    </p>
+
+    <a href="{% url 'crear_encuesta' %}" class="btn btn-primary">
+      Crear encuesta
+    </a>
+
+  </div>
+
+</div>
+
+{% endif %}
+
+
+<div class="mt-4">
+
+  <a href="{% url 'panel_admin' %}" class="btn btn-outline-secondary">
     Volver al panel
   </a>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

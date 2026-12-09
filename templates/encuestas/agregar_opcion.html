@@ -1,40 +1,99 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Agregar opción</title>
-</head>
+{% block title %}
+Agregar opción | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Agregar Opción</h1>
+<div class="contenedor-formulario">
 
-  <p>
-    Pregunta:
-    <strong>
+  <div class="mb-4">
+
+    <h1 class="titulo-seccion mb-2">
+      Agregar opción
+    </h1>
+
+    <p class="text-muted mb-1">
+      Pregunta:
+    </p>
+
+    <p class="fw-semibold">
       {{ pregunta.enunciado }}
-    </strong>
-  </p>
+    </p>
 
-  <form method="post">
+  </div>
 
-    {% csrf_token %}
 
-    {{ form.as_p }}
+  <div class="card shadow-sm">
 
-    <button type="submit">
-      Guardar opción
-    </button>
+    <div class="card-body p-4">
 
-  </form>
+      <form method="post">
 
-  <br>
+        {% csrf_token %}
 
-  <a href="{% url 'detalle_encuesta' pregunta.encuesta.id %}">
-    Volver a la encuesta
-  </a>
 
-</body>
+        {% if form.non_field_errors %}
 
-</html>
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+
+        {% endif %}
+
+
+        {% for field in form %}
+
+        <div class="mb-3">
+
+          <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+
+          {% if field.help_text %}
+
+          <div class="form-text">
+            {{ field.help_text }}
+          </div>
+
+          {% endif %}
+
+
+          {% for error in field.errors %}
+
+          <div class="text-danger small mt-1">
+            {{ error }}
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+
+        <div class="d-flex gap-2 mt-4">
+
+          <button type="submit" class="btn btn-primary">
+            Agregar opción
+          </button>
+
+          <a href="{% url 'detalle_encuesta' pregunta.encuesta.id %}" class="btn btn-outline-secondary">
+            Volver a la encuesta
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
