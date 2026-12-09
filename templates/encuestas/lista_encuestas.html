@@ -3,7 +3,6 @@
 
 <head>
   <meta charset="UTF-8">
-
   <title>Encuestas</title>
 </head>
 
@@ -30,6 +29,7 @@
         <th>Término</th>
         <th>Creada por</th>
         <th>Estado</th>
+        <th>Acciones</th>
       </tr>
 
     </thead>
@@ -67,6 +67,20 @@
           {% else %}
           Inactiva
           {% endif %}
+
+        </td>
+
+        <td>
+
+          <a href="{% url 'detalle_encuesta' encuesta.id %}">
+            Ver
+          </a>
+
+          |
+
+          <a href="{% url 'editar_encuesta' encuesta.id %}">
+            Editar
+          </a>
 
         </td>
 

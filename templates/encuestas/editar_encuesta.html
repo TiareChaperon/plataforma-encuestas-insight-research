@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Editar encuesta</title>
+</head>
+
+<body>
+
+  <h1>Editar Encuesta</h1>
+
+  <h2>
+    {{ encuesta.titulo }}
+  </h2>
+
+  <form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+      Guardar cambios
+    </button>
+
+  </form>
+
+  <br>
+
+  <a href="{% url 'detalle_encuesta' encuesta.id %}">
+    Cancelar
+  </a>
+
+</body>
+
+</html>
