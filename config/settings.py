@@ -10,17 +10,31 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
+
+from dotenv import load_dotenv
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-hcrt-1mg6mmfvesinzhr#t1$i!558-5wt*%j==&(yn^gcyd87#'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+
+DEBUG = os.getenv(
+    "DJANGO_DEBUG",
+    "False"
+).lower() == "true"
+
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+]
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -137,3 +151,44 @@ AUTH_USER_MODEL = "usuarios.Usuario"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "inicio"
 LOGOUT_REDIRECT_URL = "login"
+
+
+# ======================================================
+# SEGURIDAD
+# ======================================================
+
+# La sesión expira después de 30 minutos.
+SESSION_COOKIE_AGE = 1800
+
+# Reinicia el contador de 30 minutos mientras
+# el usuario continúe utilizando la aplicación.
+SESSION_SAVE_EVERY_REQUEST = True
+
+# La cookie de sesión no puede ser leída mediante JavaScript.
+SESSION_COOKIE_HTTPONLY = True
+
+# Protección contra envío de cookies entre sitios.
+SESSION_COOKIE_SAMESITE = "Lax"
+
+# Evita que la plataforma pueda cargarse dentro de iframes.
+X_FRAME_OPTIONS = "DENY"
+
+# Evita que el navegador intente interpretar tipos
+# de contenido diferentes a los declarados.
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# Limita la información enviada en el encabezado Referer.
+SECURE_REFERRER_POLICY = "same-origin"
+
+
+# Estas opciones se activan en producción,
+# cuando DEBUG esté desactivado y exista HTTPS.
+
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_SSL_REDIRECT = not DEBUG
+
+if not DEBUG:
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True

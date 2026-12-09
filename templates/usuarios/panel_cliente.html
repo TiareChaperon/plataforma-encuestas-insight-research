@@ -1,39 +1,133 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <title>Panel Cliente</title>
-</head>
+{% block title %}
+Panel Cliente | Insight Research
+{% endblock %}
 
-<body>
+{% block content %}
 
-  <h1>Panel Cliente</h1>
+<div class="mb-4">
 
-  <p>
-    Bienvenido/a {{ request.user.username }}
+  <h1 class="titulo-seccion mb-2">
+    Panel Cliente
+  </h1>
+
+  <p class="text-muted">
+    Bienvenido/a,
+    <strong>{{ request.user.username }}</strong>.
+    Desde aquí podrás revisar los resultados e informes
+    asociados a tus estudios.
   </p>
 
-  <p>
-    Rol: {{ request.user.get_rol_display }}
-  </p>
+</div>
 
-  <h2>Funciones disponibles</h2>
 
-  <ul>
-    <li>Revisar encuestas asignadas</li>
-    <li>Aprobar reportes de encuesta</li>
-    <li>Consultar informes y análisis finales</li>
-  </ul>
+<div class="row g-4">
+
+  <div class="col-md-6">
+
+    <div class="card shadow-sm tarjeta-funcion h-100">
+
+      <div class="card-body p-4">
+
+        <h4 class="fw-bold">
+          Encuestas asignadas
+        </h4>
+
+        <p class="text-muted">
+          Consulta las encuestas y estudios
+          asociados a tu organización.
+        </p>
+
+        <button class="btn btn-outline-primary" disabled>
+          Revisar encuestas
+        </button>
+
+        <div class="form-text mt-2">
+          Funcionalidad en desarrollo.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="col-md-6">
+
+    <div class="card shadow-sm tarjeta-funcion h-100">
+
+      <div class="card-body p-4">
+
+        <h4 class="fw-bold">
+          Reportes de encuesta
+        </h4>
+
+        <p class="text-muted">
+          Revisa y aprueba los reportes
+          generados por los analistas.
+        </p>
+
+        <button class="btn btn-outline-primary" disabled>
+          Revisar reportes
+        </button>
+
+        <div class="form-text mt-2">
+          Funcionalidad en desarrollo.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="col-md-6">
+
+    <div class="card shadow-sm tarjeta-funcion h-100">
+
+      <div class="card-body p-4">
+
+        <h4 class="fw-bold">
+          Informes finales
+        </h4>
+
+        <p class="text-muted">
+          Consulta los informes, conclusiones
+          y análisis finales disponibles.
+        </p>
+
+        <button class="btn btn-outline-primary" disabled>
+          Consultar informes
+        </button>
+
+        <div class="form-text mt-2">
+          Funcionalidad en desarrollo.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="mt-4">
 
   <form method="post" action="{% url 'logout' %}">
+
     {% csrf_token %}
 
-    <button type="submit">
+    <button type="submit" class="btn btn-outline-danger">
       Cerrar sesión
     </button>
+
   </form>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

@@ -8,7 +8,7 @@
 
   <title>
     {% block title %}
-    Insight Research 
+    Insight Research
     {% endblock %}
   </title>
 
@@ -25,9 +25,9 @@
 
     <div class="container">
 
-      <span class="navbar-brand mb-0 h1">
+      <a href="{% url 'inicio' %}" class="navbar-brand mb-0 h1 text-decoration-none">
         Insight Research
-      </span>
+      </a>
 
       {% if request.user.is_authenticated %}
 
