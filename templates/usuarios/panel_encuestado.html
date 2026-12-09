@@ -3,34 +3,60 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Panel Encuestado</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Panel Encuestado
+  </title>
 </head>
 
 <body>
 
-  <h1>Panel Encuestado</h1>
+  <h1>
+    Panel Encuestado
+  </h1>
 
   <p>
-    Bienvenido/a {{ request.user.username }}
+    Bienvenido/a
+    {{ request.user.username }}
   </p>
 
   <p>
-    Rol: {{ request.user.get_rol_display }}
+    Rol:
+    {{ request.user.get_rol_display }}
   </p>
 
-  <h2>Funciones disponibles</h2>
+
+  <h2>
+    Funciones disponibles
+  </h2>
 
   <ul>
-    <li>Consultar encuestas disponibles</li>
-    <li>Responder encuestas</li>
+
+    <li>
+      <a href="{% url 'encuestas_disponibles' %}">
+        Consultar encuestas disponibles
+      </a>
+    </li>
+
+    <li>
+      <a href="{% url 'encuestas_disponibles' %}">
+        Responder encuestas
+      </a>
+    </li>
+
   </ul>
 
+
   <form method="post" action="{% url 'logout' %}">
+
     {% csrf_token %}
 
     <button type="submit">
       Cerrar sesión
     </button>
+
   </form>
 
 </body>

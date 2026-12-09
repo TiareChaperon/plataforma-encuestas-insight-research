@@ -27,4 +27,9 @@ urlpatterns = [
         "encuestas/",
         include("encuestas.urls")
     ),
+
+    path(
+    "respuestas/",
+    include("respuestas.urls")
+    ),
 ]

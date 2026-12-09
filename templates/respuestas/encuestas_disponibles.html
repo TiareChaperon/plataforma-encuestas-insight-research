@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Encuestas disponibles</title>
+</head>
+
+<body>
+
+  <h1>Encuestas disponibles</h1>
+
+  <p>
+    Usuario:
+    {{ request.user.username }}
+  </p>
+
+  {% for encuesta in encuestas %}
+
+  <h2>
+    {{ encuesta.titulo }}
+  </h2>
+
+  <p>
+    {{ encuesta.descripcion }}
+  </p>
+
+  <p>
+    Modalidad:
+    {{ encuesta.get_modalidad_display }}
+  </p>
+
+  <p>
+    Disponible hasta:
+    {{ encuesta.fecha_termino }}
+  </p>
+
+  {% if encuesta.id in respondidas %}
+
+  <strong>
+    Encuesta respondida
+  </strong>
+
+  {% else %}
+
+  <a href="{% url 'responder_encuesta' encuesta.id %}">
+    Responder encuesta
+  </a>
+
+  {% endif %}
+
+  <hr>
+
+  {% empty %}
+
+  <p>
+    No tienes encuestas disponibles.
+  </p>
+
+  {% endfor %}
+
+  <a href="{% url 'panel_encuestado' %}">
+    Volver al panel
+  </a>
+
+</body>
+
+</html>
