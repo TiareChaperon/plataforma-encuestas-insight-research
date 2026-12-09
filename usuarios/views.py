@@ -8,7 +8,6 @@ from django.shortcuts import (
     redirect,
     render,
 )
-from django.urls import reverse_lazy
 
 from .forms import (
     CrearUsuarioForm,
@@ -17,125 +16,111 @@ from .forms import (
 from .models import Usuario
 
 
+# ======================================================
+# LOGIN
+# ======================================================
+
 class InicioSesionView(LoginView):
     template_name = "usuarios/login.html"
     redirect_authenticated_user = True
 
     def get_success_url(self):
-        return reverse_lazy("inicio")
+        return "/inicio/"
 
+
+# ======================================================
+# CONTROL DE ACCESO POR ROL
+# ======================================================
 
 def rol_requerido(*roles):
 
-    def decorador(vista):
+    def decorador(view_func):
 
-        @wraps(vista)
+        @wraps(view_func)
         @login_required
-        def wrapper(
-            request,
-            *args,
-            **kwargs
-        ):
+        def funcion_protegida(request, *args, **kwargs):
 
             if request.user.rol not in roles:
                 raise PermissionDenied
 
-            return vista(
+            return view_func(
                 request,
                 *args,
-                **kwargs
+                **kwargs,
             )
 
-        return wrapper
+        return funcion_protegida
 
     return decorador
 
 
+# ======================================================
+# REDIRECCIÓN SEGÚN ROL
+# ======================================================
+
 @login_required
 def inicio(request):
 
-    if (
-        request.user.rol
-        == Usuario.Rol.ADMINISTRADOR
-    ):
-        return redirect(
-            "panel_admin"
-        )
+    if request.user.rol == Usuario.Rol.ADMINISTRADOR:
+        return redirect("panel_admin")
 
-    if (
-        request.user.rol
-        == Usuario.Rol.ANALISTA
-    ):
-        return redirect(
-            "panel_analista"
-        )
+    if request.user.rol == Usuario.Rol.ANALISTA:
+        return redirect("panel_analista")
 
-    if (
-        request.user.rol
-        == Usuario.Rol.CLIENTE
-    ):
-        return redirect(
-            "panel_cliente"
-        )
+    if request.user.rol == Usuario.Rol.CLIENTE:
+        return redirect("panel_cliente")
 
-    if (
-        request.user.rol
-        == Usuario.Rol.ENCUESTADO
-    ):
-        return redirect(
-            "panel_encuestado"
-        )
+    if request.user.rol == Usuario.Rol.ENCUESTADO:
+        return redirect("panel_encuestado")
 
     raise PermissionDenied
 
 
-@rol_requerido(
-    Usuario.Rol.ADMINISTRADOR
-)
+# ======================================================
+# PANELES
+# ======================================================
+
+@rol_requerido(Usuario.Rol.ADMINISTRADOR)
 def panel_admin(request):
 
     return render(
         request,
-        "usuarios/panel_admin.html"
+        "usuarios/panel_admin.html",
     )
 
 
-@rol_requerido(
-    Usuario.Rol.ANALISTA
-)
+@rol_requerido(Usuario.Rol.ANALISTA)
 def panel_analista(request):
 
     return render(
         request,
-        "usuarios/panel_analista.html"
+        "usuarios/panel_analista.html",
     )
 
 
-@rol_requerido(
-    Usuario.Rol.CLIENTE
-)
+@rol_requerido(Usuario.Rol.CLIENTE)
 def panel_cliente(request):
 
     return render(
         request,
-        "usuarios/panel_cliente.html"
+        "usuarios/panel_cliente.html",
     )
 
 
-@rol_requerido(
-    Usuario.Rol.ENCUESTADO
-)
+@rol_requerido(Usuario.Rol.ENCUESTADO)
 def panel_encuestado(request):
 
     return render(
         request,
-        "usuarios/panel_encuestado.html"
+        "usuarios/panel_encuestado.html",
     )
 
 
-@rol_requerido(
-    Usuario.Rol.ADMINISTRADOR
-)
+# ======================================================
+# GESTIÓN DE USUARIOS
+# ======================================================
+
+@rol_requerido(Usuario.Rol.ADMINISTRADOR)
 def lista_usuarios(request):
 
     usuarios = Usuario.objects.all().order_by(
@@ -146,14 +131,12 @@ def lista_usuarios(request):
         request,
         "usuarios/lista_usuarios.html",
         {
-            "usuarios": usuarios
-        }
+            "usuarios": usuarios,
+        },
     )
 
 
-@rol_requerido(
-    Usuario.Rol.ADMINISTRADOR
-)
+@rol_requerido(Usuario.Rol.ADMINISTRADOR)
 def crear_usuario(request):
 
     if request.method == "POST":
@@ -178,29 +161,27 @@ def crear_usuario(request):
         request,
         "usuarios/crear_usuario.html",
         {
-            "form": form
-        }
+            "form": form,
+        },
     )
 
 
-@rol_requerido(
-    Usuario.Rol.ADMINISTRADOR
-)
+@rol_requerido(Usuario.Rol.ADMINISTRADOR)
 def editar_usuario(
     request,
-    usuario_id
+    usuario_id,
 ):
 
     usuario = get_object_or_404(
         Usuario,
-        id=usuario_id
+        id=usuario_id,
     )
 
     if request.method == "POST":
 
         form = EditarUsuarioForm(
             request.POST,
-            instance=usuario
+            instance=usuario,
         )
 
         if form.is_valid():
@@ -222,6 +203,22 @@ def editar_usuario(
         "usuarios/editar_usuario.html",
         {
             "form": form,
-            "usuario_editado": usuario,
-        }
+            "usuario": usuario,
+        },
+    )
+
+
+# ======================================================
+# ERROR 403 - ACCESO DENEGADO
+# ======================================================
+
+def error_403(
+    request,
+    exception=None,
+):
+
+    return render(
+        request,
+        "403.html",
+        status=403,
     )
