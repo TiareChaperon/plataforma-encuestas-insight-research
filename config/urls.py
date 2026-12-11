@@ -43,10 +43,14 @@ urlpatterns = [
             "respuestas.urls"
         ),
     ),
-
+    # Reportes y Análisis
+    path(
+        "reportes/",
+        include(
+            "reportes.urls"
+        ),
+    ),
 ]
-
-
 # ======================================================
 # MANEJO DE ERRORES
 # ======================================================
