@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+Revisar Reportes | Insight Research
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="titulo-seccion mb-1">Reportes Pendientes de Revisión</h1>
+    <p class="text-muted mb-0">
+      Revisa los reportes ejecutivos enviados por los analistas para su aprobación o envío de observaciones.
+    </p>
+  </div>
+  <a href="{% url 'panel_cliente' %}" class="btn btn-outline-secondary">
+    Volver al panel
+  </a>
+</div>
+
+{% if reportes %}
+  <div class="row g-4">
+    {% for reporte in reportes %}
+      <div class="col-md-6">
+        <div class="card shadow-sm tarjeta-funcion h-100">
+          <div class="card-body p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="fw-bold mb-0">{{ reporte.titulo }}</h5>
+                <span class="badge bg-warning text-dark">
+                  {{ reporte.get_estado_display }}
+                </span>
+              </div>
+
+              <p class="small text-muted mb-1">
+                <strong>Encuesta:</strong> {{ reporte.encuesta.titulo }}
+              </p>
+              <p class="small text-muted mb-1">
+                <strong>Elaborado por:</strong> {{ reporte.creado_por.username }}
+              </p>
+              <p class="small text-muted mb-3">
+                <strong>Última actualización:</strong> {{ reporte.actualizado_en|date:"d/m/Y H:i" }}
+              </p>
+            </div>
+
+            <div>
+              <a href="{% url 'detalle_revision_reporte' reporte.id %}" class="btn btn-primary w-100">
+                Revisar y dictaminar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    No hay reportes pendientes de revisión en este momento.
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ accion }} | Insight Research
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="titulo-seccion mb-1">{{ accion }}</h1>
+    <p class="text-muted mb-0">
+      Completa los resultados, conclusiones y recomendaciones del estudio.
+    </p>
+  </div>
+  <a href="{% url 'gestionar_reportes' %}" class="btn btn-outline-secondary">
+    Volver a reportes
+  </a>
+</div>
+
+{% if reporte and reporte.observaciones_cliente %}
+  <div class="alert alert-warning mb-4">
+    <strong>Observaciones registradas por el Cliente:</strong><br>
+    {{ reporte.observaciones_cliente }}
+  </div>
+{% endif %}
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ form.encuesta.id_for_label }}">
+          Encuesta asociada
+        </label>
+        {{ form.encuesta }}
+        {% if form.encuesta.errors %}
+          <div class="text-danger small mt-1">{{ form.encuesta.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ form.titulo.id_for_label }}">
+          Título del reporte
+        </label>
+        {{ form.titulo }}
+        {% if form.titulo.errors %}
+          <div class="text-danger small mt-1">{{ form.titulo.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ form.resultados.id_for_label }}">
+          Resultados principales
+        </label>
+        {{ form.resultados }}
+        {% if form.resultados.errors %}
+          <div class="text-danger small mt-1">{{ form.resultados.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ form.conclusiones.id_for_label }}">
+          Conclusiones
+        </label>
+        {{ form.conclusiones }}
+        {% if form.conclusiones.errors %}
+          <div class="text-danger small mt-1">{{ form.conclusiones.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ form.recomendaciones.id_for_label }}">
+          Recomendaciones
+        </label>
+        {{ form.recomendaciones }}
+        {% if form.recomendaciones.errors %}
+          <div class="text-danger small mt-1">{{ form.recomendaciones.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="{{ form.estado.id_for_label }}">
+          Estado del reporte
+        </label>
+        {{ form.estado }}
+        <div class="form-text">
+          Guárdalo como <strong>Borrador</strong> para seguir editándolo luego, o cámbialo a <strong>En revisión</strong> para que el Cliente pueda revisarlo y aprobarlo.
+        </div>
+        {% if form.estado.errors %}
+          <div class="text-danger small mt-1">{{ form.estado.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          Guardar reporte
+        </button>
+        <a href="{% url 'gestionar_reportes' %}" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

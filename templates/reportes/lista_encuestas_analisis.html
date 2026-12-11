@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Análisis de Resultados | Insight Research
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="titulo-seccion mb-1">Análisis de Resultados</h1>
+    <p class="text-muted mb-0">
+      Selecciona una encuesta para revisar las respuestas y métricas por pregunta.
+    </p>
+  </div>
+  <a href="{% url 'panel_analista' %}" class="btn btn-outline-secondary">
+    Volver al panel
+  </a>
+</div>
+
+{% if encuestas %}
+  <div class="row g-4">
+    {% for encuesta in encuestas %}
+      <div class="col-md-6">
+        <div class="card shadow-sm tarjeta-funcion h-100">
+          <div class="card-body p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="fw-bold mb-0">{{ encuesta.titulo }}</h5>
+                <span class="badge {% if encuesta.activa %}bg-success{% else %}bg-secondary{% endif %}">
+                  {% if encuesta.activa %}Activa{% else %}Cerrada{% endif %}
+                </span>
+              </div>
+
+              <p class="text-muted small mb-3">
+                {{ encuesta.descripcion|default:"Sin descripción."|truncatewords:22 }}
+              </p>
+
+              <ul class="list-unstyled small text-muted mb-3">
+                <li><strong>Modalidad:</strong> {{ encuesta.get_modalidad_display }}</li>
+                <li><strong>Periodo:</strong> {{ encuesta.fecha_inicio }} al {{ encuesta.fecha_termino }}</li>
+                <li>
+                  <strong>Participaciones registradas:</strong>
+                  <span class="badge bg-primary">{{ encuesta.total_participaciones }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <a href="{% url 'analizar_resultados' encuesta.id %}" class="btn btn-primary w-100">
+                Ver análisis detallado
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    Aún no hay encuestas registradas en el sistema para analizar.
+  </div>
+{% endif %}
+
+{% endblock %}

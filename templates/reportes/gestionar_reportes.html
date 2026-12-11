@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gestionar Reportes | Insight Research
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="titulo-seccion mb-1">Reportes Ejecutivos</h1>
+    <p class="text-muted mb-0">
+      Crea, edita y envía reportes ejecutivos asociados a las encuestas analizadas.
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'crear_reporte' %}" class="btn btn-primary">
+      + Nuevo reporte
+    </a>
+    <a href="{% url 'panel_analista' %}" class="btn btn-outline-secondary">
+      Volver al panel
+    </a>
+  </div>
+</div>
+
+{% if reportes %}
+  <div class="row g-4">
+    {% for reporte in reportes %}
+      <div class="col-md-6">
+        <div class="card shadow-sm tarjeta-funcion h-100">
+          <div class="card-body p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="fw-bold mb-0">{{ reporte.titulo }}</h5>
+                {% if reporte.estado == "APROBADO" %}
+                  <span class="badge bg-success">{{ reporte.get_estado_display }}</span>
+                {% elif reporte.estado == "EN_REVISION" %}
+                  <span class="badge bg-warning text-dark">{{ reporte.get_estado_display }}</span>
+                {% else %}
+                  <span class="badge bg-secondary">{{ reporte.get_estado_display }}</span>
+                {% endif %}
+              </div>
+
+              <p class="small text-muted mb-2">
+                <strong>Encuesta:</strong> {{ reporte.encuesta.titulo }}
+              </p>
+
+              <p class="small text-muted mb-3">
+                <strong>Actualizado:</strong> {{ reporte.actualizado_en|date:"d/m/Y H:i" }}
+              </p>
+
+              {% if reporte.observaciones_cliente %}
+                <div class="alert alert-warning py-2 px-3 small mb-3">
+                  <strong>Observaciones del Cliente:</strong> {{ reporte.observaciones_cliente }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div>
+              {% if reporte.estado != "APROBADO" %}
+                <a href="{% url 'editar_reporte' reporte.id %}" class="btn btn-outline-primary w-100">
+                  Editar reporte
+                </a>
+              {% else %}
+                <button class="btn btn-outline-success w-100" disabled>
+                  Reporte aprobado
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    Aún no has creado reportes ejecutivos. Haz clic en <strong>+ Nuevo reporte</strong> para comenzar.
+  </div>
+{% endif %}
+
+{% endblock %}

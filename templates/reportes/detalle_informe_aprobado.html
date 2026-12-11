@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ reporte.titulo }} | Insight Research
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <h1 class="titulo-seccion mb-0">{{ reporte.titulo }}</h1>
+      <span class="badge bg-success">{{ reporte.get_estado_display }}</span>
+    </div>
+    <p class="text-muted mb-0">
+      Encuesta: <strong>{{ reporte.encuesta.titulo }}</strong> ·
+      Analista: <strong>{{ reporte.creado_por.username }}</strong> ·
+      Aprobado: <strong>{{ reporte.actualizado_en|date:"d/m/Y H:i" }}</strong>
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="button" onclick="window.print()" class="btn btn-outline-primary">
+      Imprimir / PDF
+    </button>
+    <a href="{% url 'informes_aprobados' %}" class="btn btn-outline-secondary">
+      Volver a informes
+    </a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body p-4">
+    <h5 class="fw-bold text-primary mb-2">1. Resultados principales</h5>
+    <p class="mb-4" style="white-space: pre-line;">{{ reporte.resultados }}</p>
+
+    <hr>
+
+    <h5 class="fw-bold text-primary mb-2">2. Conclusiones</h5>
+    <p class="mb-4" style="white-space: pre-line;">{{ reporte.conclusiones }}</p>
+
+    <hr>
+
+    <h5 class="fw-bold text-primary mb-2">3. Recomendaciones</h5>
+    <p class="mb-0" style="white-space: pre-line;">{{ reporte.recomendaciones }}</p>
+
+    {% if reporte.observaciones_cliente %}
+      <hr>
+      <div class="alert alert-light border mb-0">
+        <strong>Notas de aprobación del Cliente:</strong><br>
+        <span style="white-space: pre-line;">{{ reporte.observaciones_cliente }}</span>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
