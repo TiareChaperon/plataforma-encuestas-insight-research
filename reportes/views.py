@@ -17,7 +17,10 @@ from respuestas.models import (
 from usuarios.models import Usuario
 from usuarios.views import rol_requerido
 
-from .forms import ReporteForm
+from .forms import (
+    ReporteForm,
+    RevisionReporteForm,
+)
 from .models import Reporte
 
 
@@ -269,5 +272,110 @@ def editar_reporte(request, reporte_id):
             "form": form,
             "reporte": reporte,
             "accion": "Editar reporte ejecutivo",
+        },
+    )
+
+
+# ======================================================
+# RF-07: REVISIÓN Y APROBACIÓN DE REPORTES (CLIENTE)
+# ======================================================
+
+@rol_requerido(Usuario.Rol.CLIENTE)
+def revisar_reportes(request):
+
+    reportes = (
+        Reporte.objects
+        .filter(estado=Reporte.Estado.EN_REVISION)
+        .select_related("encuesta", "creado_por")
+        .order_by("-actualizado_en")
+    )
+
+    return render(
+        request,
+        "reportes/revisar_reportes.html",
+        {
+            "reportes": reportes,
+        },
+    )
+
+
+@rol_requerido(Usuario.Rol.CLIENTE)
+def detalle_revision_reporte(request, reporte_id):
+
+    reporte = get_object_or_404(
+        Reporte.objects.select_related("encuesta", "creado_por"),
+        id=reporte_id,
+    )
+
+    if reporte.estado != Reporte.Estado.EN_REVISION:
+        raise PermissionDenied(
+            "Este reporte no se encuentra disponible para revisión."
+        )
+
+    if request.method == "POST":
+        form = RevisionReporteForm(request.POST)
+        if form.is_valid():
+            accion = form.cleaned_data["accion"]
+            observaciones = form.cleaned_data["observaciones_cliente"].strip()
+
+            if accion == "APROBAR":
+                reporte.estado = Reporte.Estado.APROBADO
+                reporte.observaciones_cliente = observaciones
+            else:
+                reporte.estado = Reporte.Estado.BORRADOR
+                reporte.observaciones_cliente = observaciones
+
+            reporte.save()
+            return redirect("revisar_reportes")
+    else:
+        form = RevisionReporteForm()
+
+    return render(
+        request,
+        "reportes/detalle_revision_reporte.html",
+        {
+            "reporte": reporte,
+            "form": form,
+        },
+    )
+
+
+# ======================================================
+# RF-08: CONSULTA DE INFORMES APROBADOS (CLIENTE)
+# ======================================================
+
+@rol_requerido(Usuario.Rol.CLIENTE)
+def informes_aprobados(request):
+
+    reportes = (
+        Reporte.objects
+        .filter(estado=Reporte.Estado.APROBADO)
+        .select_related("encuesta", "creado_por")
+        .order_by("-actualizado_en")
+    )
+
+    return render(
+        request,
+        "reportes/informes_aprobados.html",
+        {
+            "reportes": reportes,
+        },
+    )
+
+
+@rol_requerido(Usuario.Rol.CLIENTE)
+def detalle_informe_aprobado(request, reporte_id):
+
+    reporte = get_object_or_404(
+        Reporte.objects.select_related("encuesta", "creado_por"),
+        id=reporte_id,
+        estado=Reporte.Estado.APROBADO,
+    )
+
+    return render(
+        request,
+        "reportes/detalle_informe_aprobado.html",
+        {
+            "reporte": reporte,
         },
     )

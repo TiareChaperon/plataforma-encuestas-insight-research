@@ -57,3 +57,42 @@ class ReporteForm(forms.ModelForm):
             (Reporte.Estado.BORRADOR, "Borrador"),
             (Reporte.Estado.EN_REVISION, "En revisión (enviar a Cliente)"),
         ]
+
+
+class RevisionReporteForm(forms.Form):
+
+    ACCIONES = [
+        ("APROBAR", "Aprobar reporte ejecutivo"),
+        ("OBSERVAR", "Solicitar correcciones (devolver a Borrador)"),
+    ]
+
+    accion = forms.ChoiceField(
+        choices=ACCIONES,
+        widget=forms.Select(attrs={"class": "form-select"}),
+        label="Decisión de revisión",
+    )
+
+    observaciones_cliente = forms.CharField(
+        required=False,
+        widget=forms.Textarea(
+            attrs={
+                "class": "form-control",
+                "rows": 3,
+                "placeholder": "Indica observaciones o ajustes requeridos (obligatorio si solicitas correcciones)...",
+            }
+        ),
+        label="Observaciones para el analista",
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        accion = cleaned_data.get("accion")
+        observaciones = (cleaned_data.get("observaciones_cliente") or "").strip()
+
+        if accion == "OBSERVAR" and not observaciones:
+            self.add_error(
+                "observaciones_cliente",
+                "Debes ingresar observaciones si devuelves el reporte para corrección.",
+            )
+
+        return cleaned_data

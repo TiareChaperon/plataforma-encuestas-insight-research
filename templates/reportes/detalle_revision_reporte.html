@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Revisión: {{ reporte.titulo }} | Insight Research
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="titulo-seccion mb-1">{{ reporte.titulo }}</h1>
+    <p class="text-muted mb-0">
+      Encuesta: <strong>{{ reporte.encuesta.titulo }}</strong> ·
+      Analista: <strong>{{ reporte.creado_por.username }}</strong>
+    </p>
+  </div>
+  <a href="{% url 'revisar_reportes' %}" class="btn btn-outline-secondary">
+    Volver a pendientes
+  </a>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body p-4">
+    <h5 class="fw-bold text-primary mb-2">1. Resultados principales</h5>
+    <p class="mb-4" style="white-space: pre-line;">{{ reporte.resultados }}</p>
+
+    <h5 class="fw-bold text-primary mb-2">2. Conclusiones</h5>
+    <p class="mb-4" style="white-space: pre-line;">{{ reporte.conclusiones }}</p>
+
+    <h5 class="fw-bold text-primary mb-2">3. Recomendaciones</h5>
+    <p class="mb-0" style="white-space: pre-line;">{{ reporte.recomendaciones }}</p>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h4 class="fw-bold mb-3">Dictamen de revisión</h4>
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ form.accion.id_for_label }}">
+          {{ form.accion.label }}
+        </label>
+        {{ form.accion }}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="{{ form.observaciones_cliente.id_for_label }}">
+          {{ form.observaciones_cliente.label }}
+        </label>
+        {{ form.observaciones_cliente }}
+        {% if form.observaciones_cliente.errors %}
+          <div class="text-danger small mt-1">{{ form.observaciones_cliente.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          Confirmar decisión
+        </button>
+        <a href="{% url 'revisar_reportes' %}" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

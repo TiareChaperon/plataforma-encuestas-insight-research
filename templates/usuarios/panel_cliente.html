@@ -7,7 +7,6 @@ Panel Cliente | Insight Research
 {% block content %}
 
 <div class="mb-4">
-
   <h1 class="titulo-seccion mb-2">
     Panel Cliente
   </h1>
@@ -15,119 +14,59 @@ Panel Cliente | Insight Research
   <p class="text-muted">
     Bienvenido/a,
     <strong>{{ request.user.username }}</strong>.
-    Desde aquí podrás revisar los resultados e informes
-    asociados a tus estudios.
+    Desde aquí podrás revisar, aprobar y consultar los informes ejecutivos disponibles.
   </p>
-
 </div>
-
 
 <div class="row g-4">
 
   <div class="col-md-6">
-
     <div class="card shadow-sm tarjeta-funcion h-100">
-
       <div class="card-body p-4">
-
         <h4 class="fw-bold">
-          Encuestas asignadas
+          Revisión de reportes
         </h4>
 
         <p class="text-muted">
-          Consulta las encuestas y estudios
-          asociados a tu organización.
+          Revisa reportes enviados por los analistas
+          para su revisión y aprobación.
         </p>
 
-        <button class="btn btn-outline-primary" disabled>
-          Revisar encuestas
-        </button>
-
-        <div class="form-text mt-2">
-          Funcionalidad en desarrollo.
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <div class="col-md-6">
-
-    <div class="card shadow-sm tarjeta-funcion h-100">
-
-      <div class="card-body p-4">
-
-        <h4 class="fw-bold">
-          Reportes de encuesta
-        </h4>
-
-        <p class="text-muted">
-          Revisa y aprueba los reportes
-          generados por los analistas.
-        </p>
-
-        <button class="btn btn-outline-primary" disabled>
+        <a href="{% url 'revisar_reportes' %}" class="btn btn-primary">
           Revisar reportes
-        </button>
-
-        <div class="form-text mt-2">
-          Funcionalidad en desarrollo.
-        </div>
-
+        </a>
       </div>
-
     </div>
-
   </div>
 
-
   <div class="col-md-6">
-
     <div class="card shadow-sm tarjeta-funcion h-100">
-
       <div class="card-body p-4">
-
         <h4 class="fw-bold">
-          Informes finales
+          Informes aprobados
         </h4>
 
         <p class="text-muted">
-          Consulta los informes, conclusiones
-          y análisis finales disponibles.
+          Consulta y descarga los informes ejecutivos
+          finales ya aprobados.
         </p>
 
-        <button class="btn btn-outline-primary" disabled>
-          Consultar informes
-        </button>
-
-        <div class="form-text mt-2">
-          Funcionalidad en desarrollo.
-        </div>
-
+        <a href="{% url 'informes_aprobados' %}" class="btn btn-success">
+          Ver informes aprobados
+        </a>
       </div>
-
     </div>
-
   </div>
 
 </div>
 
-
 <div class="mt-4">
-
   <form method="post" action="{% url 'logout' %}">
-
     {% csrf_token %}
-
     <button type="submit" class="btn btn-outline-danger">
       Cerrar sesión
     </button>
-
   </form>
-
 </div>
 
 {% endblock %}
